@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Voice/Text Assistant</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <main class="app-shell">
+        <section class="assistant-card">
+            <div class="hero-row">
+                <div class="hero-copy">
+                    <p class="eyebrow">Offline Flask Project</p>
+                    <h1>Oriva AI </h1>
+                   <br><br>
+                </div>
+                   
+                <div class="status-pill" id="status-pill" data-state="ready">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Ready</span>
+                </div>
+            </div>
+
+           
+
+            <div id="mode-banner" class="mode-banner" hidden>
+                Preview mode is active. The UI is running locally in the browser.
+                For the full Flask flow, run <code>python app.py</code> and open
+                <code>http://127.0.0.1:5000</code>.
+            </div>
+
+            <form id="assistant-form" class="assistant-form" autocomplete="off">
+                <label class="sr-only" for="message-input">Enter your command</label>
+                <div class="input-panel">
+                    <input
+                        id="message-input"
+                        name="message"
+                        type="text"
+                        placeholder="Try: hello, current time, date, weekday"
+                        maxlength="120"
+                    >
+                    <button id="voice-button" class="action-button voice-button" type="button">
+                        Voice
+                    </button>
+                    <button id="send-button" class="action-button primary-button" type="submit">
+                        Send
+                    </button>
+                    <button id="clear-button" class="action-button secondary-button" type="button">
+                        Clear
+                    </button>
+                </div>
+            </form>
+
+       
+
+            <section class="response-card">
+                <div class="response-header">
+                    <div>
+                        <p class="section-label">Live Output</p>
+                        <h2>Conversation</h2>
+                    </div>
+                    <span id="history-count" class="history-count">0 entries</span>
+                </div>
+
+                <div id="conversation" class="conversation" aria-live="polite">
+                    <div id="empty-state" class="empty-state">
+                        <p class="empty-title">Waiting for your first command</p>
+                        <p class="empty-copy">
+                            Use a greeting or ask for the time, date, or weekday to see the BFS assistant respond.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="../static/script.js"></script>
+</body>
+</html>
